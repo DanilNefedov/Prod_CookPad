@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import mongoose from 'mongoose';
-import connectDB from '@/app/lib/mongoose';
+import { startDbSession } from '@/app/lib/mongoose';
 import ReplyComment from '@/app/models/reply-comments';
 import RecipePopularConfig from '@/app/models/popular-config';
 import CommentPopular from '@/app/models/comments-popular';
@@ -14,9 +13,8 @@ import { ErrorCode, ErrorResponse } from '@/app/types';
 
 
 export async function POST(request: Request) {
-    const session = await mongoose.startSession(); 
+    const session = await startDbSession(); 
     try {
-        await connectDB();
         session.startTransaction();
 
         const dataReq = await request.json();

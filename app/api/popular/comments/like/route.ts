@@ -1,6 +1,5 @@
-import connectDB from "@/app/lib/mongoose";
+import { startDbSession } from "@/app/lib/mongoose";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { ErrorCode, ErrorResponse } from "@/app/types";
 import { PutPopularCommentLikeSchema } from "./schema";
 import { togglePopularCommentLike } from "./services";
@@ -9,9 +8,8 @@ import { togglePopularCommentLike } from "./services";
 
 
 export async function PUT(request: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
     try {
-        await connectDB();
         session.startTransaction();
 
         const body = await request.json();

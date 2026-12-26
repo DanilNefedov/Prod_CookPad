@@ -1,6 +1,5 @@
-import connectDB from "@/app/lib/mongoose";
+import { startDbSession } from "@/app/lib/mongoose";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { ErrorCode, ErrorResponse } from "@/app/types";
 import { PostPopularCommentSchema } from "./schema";
 import { createPopularComment, formatPopularComment } from "./services";
@@ -10,10 +9,9 @@ import { createPopularComment, formatPopularComment } from "./services";
 
 
 export async function POST(request: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
 
     try {
-        await connectDB();
         session.startTransaction();
 
         const body = await request.json();

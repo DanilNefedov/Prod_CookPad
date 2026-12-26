@@ -1,8 +1,7 @@
-import connectDB from "@/app/lib/mongoose";
+import { startDbSession } from "@/app/lib/mongoose";
 import RecipePopularConfig from "@/app/models/popular-config";
 import SavesPopular from "@/app/models/saves-popular";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { ErrorCode, ErrorResponse } from "@/app/types";
 
 
@@ -23,10 +22,9 @@ import { ErrorCode, ErrorResponse } from "@/app/types";
 
 
 export async function PUT(request: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
 
     try {
-        await connectDB();
         session.startTransaction();
         
         const { config_id, saved, user_id } = await request.json();

@@ -1,8 +1,7 @@
-import connectDB from "@/app/lib/mongoose";
+import { startDbSession } from "@/app/lib/mongoose";
 import RecipePopularConfig from "@/app/models/popular-config";
 import User from "@/app/models/user";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { categoryUser } from "../../services";
 
 
@@ -11,10 +10,9 @@ import { categoryUser } from "../../services";
 
 
 export async function PUT(request: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
 
     try {
-        await connectDB();
         session.startTransaction();
 
         const { config_id, liked, user_id } = await request.json();

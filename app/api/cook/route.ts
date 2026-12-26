@@ -1,10 +1,9 @@
-import connectDB from "@/app/lib/mongoose"
+import connectDB, { startDbSession } from "@/app/lib/mongoose"
 import Recipe from "@/app/models/recipe"
 import { NextResponse } from "next/server"
 import { deleteCloudinaryFolder, deleteCommentsPopular, deleteHistory, deleteLikesComments, 
   deleteLikesPopular, deleteLikesReply, deleteRecipeAndPopular, 
   deleteReplyComments, deleteSavePopular } from "./services";
-import mongoose from "mongoose";
 import { DeleteRecipeQuerySchema, GetRecipeQuerySchema } from "./schema";
 
 
@@ -55,10 +54,9 @@ export async function GET(request: Request) {
 
 
 export async function DELETE(request: Request) {
-  const session = await mongoose.startSession();
+  const session = await startDbSession();
 
   try {
-    await connectDB();
     session.startTransaction();
 
     const { searchParams } = new URL(request.url);

@@ -1,5 +1,5 @@
+import { startDbSession } from "@/app/lib/mongoose";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { PatchPopularLikeConfigSchema } from "./schema";
 import { updatePopularConfigFromLike } from "./services";
 
@@ -21,7 +21,7 @@ const errorMap: Record<string, { message: string; status: number }> = {
 };
 
 export async function PATCH(req: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
     session.startTransaction();
 
     try {
