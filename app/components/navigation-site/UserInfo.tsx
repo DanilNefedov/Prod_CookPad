@@ -36,7 +36,7 @@ export function AboutUser() {
                     sx={avatarSize}
                 />
             </Tooltip>
-            <Typography color='text.disabled' sx={[textMaxWidth, textAvatar]}>{userStore.name}</Typography>
+            <Typography color="textDisabled" sx={[textMaxWidth, textAvatar]}>{userStore.name}</Typography>
         </Box>
     )
 }

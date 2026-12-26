@@ -67,8 +67,8 @@ const Type = memo(({recipe_id, isEditing}:Props) => {
                     slotProps={{
                         select: {
                             MenuProps: {
-                                PaperProps: {
-                                    sx: changeTypeItems
+                                slotProps: {
+                                    paper: { sx: changeTypeItems },
                                 },
                             },
                         },

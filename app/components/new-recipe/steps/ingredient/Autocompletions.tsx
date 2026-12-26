@@ -117,8 +117,9 @@ export const Autocomplite = memo(({ controller, showWarning, page, recipeId}: Pr
                             placeholder="Units"
                             variant="outlined"
                             slotProps={{
+                                ...params.slotProps,
                                 htmlInput: {
-                                    ...params.inputProps,
+                                    ...params.slotProps.htmlInput,
                                     maxLength:15
                                 },
                                 

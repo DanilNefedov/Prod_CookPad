@@ -68,8 +68,8 @@ export function TypeDish() {
         slotProps={{
           select: {
             MenuProps: {
-              PaperProps: {
-                sx: paperMenu
+              slotProps: {
+                paper: { sx: paperMenu },
               },
             },
           },
