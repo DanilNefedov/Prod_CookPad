@@ -69,7 +69,7 @@ export async function DELETE(request: Request) {
     const parsed = DeleteRecipeQuerySchema.safeParse(rawQuery);
 
     if (!parsed.success) {
-      await session.abortTransaction();
+      if (session.inTransaction()) await session.abortTransaction();
       session.endSession();
 
       return NextResponse.json(
@@ -106,7 +106,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({connection_id, recipe_id, config_id: ''});
 
   } catch (error) {
-    await session.abortTransaction();
+    if (session.inTransaction()) await session.abortTransaction();
     session.endSession();
 
     console.error(error);

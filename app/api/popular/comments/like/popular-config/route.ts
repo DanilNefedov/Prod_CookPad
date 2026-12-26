@@ -64,7 +64,7 @@ export async function PATCH(req: Request) {
         );
     } catch (error) {
         console.error(error);
-        await session.abortTransaction();
+        if (session.inTransaction()) await session.abortTransaction();
 
         return NextResponse.json(
             { message: "Internal server error" },

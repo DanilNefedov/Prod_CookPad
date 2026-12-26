@@ -62,7 +62,7 @@ export async function POST(request: Request) {
         const updatedParentComm = await CommentPopular.findOneAndUpdate(
             { id_comment: data.id_branch },
             { $inc: { reply_count: 1 } },
-            { new: true, session } 
+            { returnDocument: "after", session } 
         );
 
 
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
         return NextResponse.json({data:responseData, config_id});
     } catch (error) {
         console.log(error)
-        await session.abortTransaction(); 
+        if (session.inTransaction()) await session.abortTransaction(); 
         const errorRes: ErrorResponse = {
             code: ErrorCode.SERVER_ERROR,
             message: 'Internal Server Error'

@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ responseData, config_id: parsed.data.config_id });
     } catch (error) {
-        await session.abortTransaction();
+        if (session.inTransaction()) await session.abortTransaction();
         console.error(error);
         const errorRes: ErrorResponse = {
             code: ErrorCode.SERVER_ERROR,

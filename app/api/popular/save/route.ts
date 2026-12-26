@@ -125,7 +125,7 @@ export async function PUT(request: Request) {
 
     } catch (error) {
         console.error(error);
-        await session.abortTransaction();
+        if (session.inTransaction()) await session.abortTransaction();
 
         const errorRes: ErrorResponse = {
             code: ErrorCode.SERVER_ERROR,
