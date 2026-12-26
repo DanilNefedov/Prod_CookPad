@@ -33,7 +33,7 @@ export async function POST(req: Request) {
                         slug: slug,
                     },
                 },
-                { new: true, upsert: true }
+                { returnDocument: "after", upsert: true }
             );
 
             results.push(doc._id);

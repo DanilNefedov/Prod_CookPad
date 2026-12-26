@@ -21,7 +21,7 @@ export async function incrementPopularViews({ config_id }: PatchPopularDTO) {
     return RecipePopularConfig.findOneAndUpdate(
         { _id: config_id, is_deleted: false },
         { $inc: { views: 1 } },
-        { new: true }
+        { returnDocument: "after" }
     );
 }
 

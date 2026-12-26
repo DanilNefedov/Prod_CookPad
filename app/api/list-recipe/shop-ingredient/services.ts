@@ -16,6 +16,6 @@ export async function toggleRecipeIngredientShop({
         {
             $set: { "recipe.ingredients_list.$.shop_ingr": !shop_ingr },
         },
-        { new: true }
+        { returnDocument: "after" }
     );
 }

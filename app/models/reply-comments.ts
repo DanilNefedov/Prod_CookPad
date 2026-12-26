@@ -79,14 +79,12 @@ ReplyCommentSchema.index({ deletedAt: 1 }, { expireAfterSeconds: 100 });
 
 
 
-ReplyCommentSchema.pre<Query<unknown, unknown>>(/^find/, function (next) {
+ReplyCommentSchema.pre<Query<unknown, unknown>>(/^find/, function () {
   const opts = this.getOptions() as { withDeleted?: boolean };
 
   if (!opts.withDeleted) {
     this.where({ is_deleted: false });
   }
-
-  next();
 });
 
 //withDeleted - flag. What to get when searching is_deleted: false or is_deleted: true

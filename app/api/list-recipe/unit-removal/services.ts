@@ -10,6 +10,6 @@ export async function removeRecipeUnit({
     return ListRecipe.findOneAndUpdate(
         { connection_id, _id },
         { $pull: { "recipe.ingredients_list.$[ingredient].units": { _id: unit_id } } },
-        { arrayFilters: [{ "ingredient._id": ingredient_id }], new: true }
+        { arrayFilters: [{ "ingredient._id": ingredient_id }], returnDocument: "after" }
     );
 }
