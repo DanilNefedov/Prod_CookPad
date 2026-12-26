@@ -69,7 +69,7 @@ export async function createPopularComment({
         };
     }
 
-    const comment = await new CommentPopular(data).save({ session });
+    const comment = await new CommentPopular({ ...data, likes_count: 0, reply_count: 0 }).save({ session });
 
     await RecipePopularConfig.findByIdAndUpdate(
         data.config_id,

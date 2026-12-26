@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Not strict: the feed sends whole config documents, extra fields are dropped
 export const CompilationItemSchema = z.object({
     _id: z.string().min(1),
     creator: z.string().min(1),
@@ -7,7 +8,7 @@ export const CompilationItemSchema = z.object({
     views: z.number(),
     saves: z.number(),
     comments: z.number(),
-}).strict();
+});
 
 export const PostPopularCompilationSchema = z.object({
     connection_id: z.string().min(1),

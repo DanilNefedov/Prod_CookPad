@@ -17,38 +17,8 @@ export async function buildPopularCompilation({
 
     const [authors, userLikes, userSaves] = await Promise.all([
         User.find({ connection_id: { $in: connectionIds } }),
-        LikesPopular.aggregate([
-            {
-                $search: {
-                    index: "liked-popular",
-                    compound: {
-                        must: [
-                            { text: { query: configIds.join("|"), path: "config_id" } },
-                            { text: { query: connection_id, path: "user_id" } },
-                        ],
-                    },
-                },
-            },
-            {
-                $match: { is_deleted: { $ne: true } },
-            },
-        ]),
-        SavesPopular.aggregate([
-            {
-                $search: {
-                    index: "saved-popular",
-                    compound: {
-                        must: [
-                            { text: { query: configIds.join("|"), path: "config_id" } },
-                            { text: { query: connection_id, path: "user_id" } },
-                        ],
-                    },
-                },
-            },
-            {
-                $match: { is_deleted: { $ne: true } },
-            },
-        ]),
+        LikesPopular.find({ user_id: connection_id, config_id: { $in: configIds } }).select("config_id").lean(),
+        SavesPopular.find({ user_id: connection_id, config_id: { $in: configIds } }).select("config_id").lean(),
     ]);
 
     const recipeMap = recipes.reduce<Record<string, any>>((map, recipe) => {

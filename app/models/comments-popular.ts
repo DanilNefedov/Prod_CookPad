@@ -15,9 +15,9 @@ const CommentsPopularSchema = new Schema(
             type: String,
             required: true
         },
-        author_avatar:{
+        author_avatar: {
             type: String,
-            required: true
+            default: ""
         },
         author_name:{
             type: String,
