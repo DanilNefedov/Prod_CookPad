@@ -3,7 +3,7 @@ import RecipePopularConfig from "@/app/models/popular-config";
 import User from "@/app/models/user";
 import mongoose from "mongoose";
 import { NextResponse } from "next/server";
-import { categoryUser } from "../../functions";
+import { categoryUser } from "../../services";
 
 
 
