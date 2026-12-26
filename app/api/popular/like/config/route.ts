@@ -2,8 +2,8 @@ import connectDB from "@/app/lib/mongoose";
 import RecipePopularConfig from "@/app/models/popular-config";
 import User from "@/app/models/user";
 import { NextResponse } from "next/server";
-import { categoryUser } from "../../functions";
 import mongoose from "mongoose";
+import { categoryUser } from "../../services";
 
 
 

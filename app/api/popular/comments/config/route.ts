@@ -1,8 +1,7 @@
 import connectDB from "@/app/lib/mongoose";
-import RecipePopularConfig from "@/app/models/popular-config";
-import User from "@/app/models/user";
 import { NextResponse } from "next/server";
-import { categoryUser } from "../../functions";
+import { PatchPopularCommentConfigSchema } from "./schema";
+import { updateUserPopularConfigFromComment } from "./services";
 
 
 
@@ -15,32 +14,26 @@ import { categoryUser } from "../../functions";
 
 export async function PATCH(request: Request) {
     try {
-        await connectDB();
+        const body = await request.json();
+        const parsed = PatchPopularCommentConfigSchema.safeParse(body);
 
-        const {config_id, id_author} = await request.json();
-
-        if (!config_id || !id_author ) {
+        if (!parsed.success) {
             return NextResponse.json({ message: "Invalid request data" }, { status: 400 });
         }
 
-        const popular = await RecipePopularConfig.findById(config_id);
-        if (!popular || !popular.categories) {
-            return NextResponse.json({ message: "Popular config not found" }, { status: 404 });
-        }
+        const { config_id, id_author } = parsed.data;
 
-        const user = await User.findOne({ connection_id: id_author });
-        if (!user) {
-            return NextResponse.json({ message: "User not found" }, { status: 404 });
-        }
+        await connectDB();
 
-        const updatedConfig = categoryUser(user.popular_config, false, 1.2, popular.categories);
+        const result = await updateUserPopularConfigFromComment({ config_id, id_author });
 
-        if (updatedConfig.length > 0) {
-            await User.updateOne(
-                { connection_id: id_author },
-                { $set: { popular_config: updatedConfig } }
+        if ("error" in result) {
+            return NextResponse.json(
+                { message: result.error === "POPULAR_NOT_FOUND" ? "Popular config not found" : "User not found" },
+                { status: 404 }
             );
         }
+
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error(error);

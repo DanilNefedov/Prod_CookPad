@@ -1,10 +1,7 @@
 import connectDB from "@/app/lib/mongoose";
-import LikesPopular from "@/app/models/likes-popular";
-import Recipe from "@/app/models/recipe";
-import SavesPopular from "@/app/models/saves-popular";
-import User from "@/app/models/user";
 import { NextResponse } from "next/server";
-import _ from 'lodash';
+import { PostPopularCompilationSchema } from "./schema";
+import { buildPopularCompilation } from "./services";
 
 
 
@@ -12,108 +9,18 @@ import _ from 'lodash';
 
 export async function POST(request: Request) {
     try {
-        const { connection_id, fullSorted } = await request.json();
+        const body = await request.json();
+        const parsed = PostPopularCompilationSchema.safeParse(body);
 
-        if (!connection_id || !Array.isArray(fullSorted)) {
+        if (!parsed.success) {
             return NextResponse.json({ message: 'Invalid request data' }, { status: 400 });
         }
 
-        const configIds = fullSorted.map(el => el._id);
-        const creatorIds = fullSorted.map(el => el.creator);
+        const { connection_id, fullSorted } = parsed.data;
 
         await connectDB();
 
-        const recipes = await Recipe.find({ _id: { $in: creatorIds } });
-        const connectionIds = recipes.map(recipe => recipe.connection_id).filter(Boolean);
-
-        console.log(configIds)
-        const [authors, userLikes, userSaves] = await Promise.all([
-            User.find({ connection_id: { $in: connectionIds } }),
-            LikesPopular.aggregate([
-                {
-                    $search: {
-                        index: 'liked-popular',
-                        compound: {
-                            must: [
-                                { text: { query: configIds.join('|'), path: 'config_id' } },
-                                { text: { query: connection_id, path: 'user_id' } }
-                            ]
-                        }
-                    }
-                },
-                {
-                    $match: { is_deleted: { $ne: true } } 
-                }
-            ]),
-            
-            SavesPopular.aggregate([
-                { 
-                    $search: { 
-                        index: 'saved-popular', 
-                        compound: { 
-                            must: [
-                                { text: { query: configIds.join('|'), path: 'config_id' } },
-                                { text: { query: connection_id, path: 'user_id' } },
-                            ] 
-                        } 
-                    } 
-                },
-                {
-                    $match: { is_deleted: { $ne: true } } 
-                }
-            ])
-        ]);
-        
-
-        const recipeMap = recipes.reduce((map, recipe) => {
-            map[recipe._id.toString()] = recipe;
-            return map;
-        }, {});
-        
-        const authorMap = authors.reduce((map, author) => {
-            map[author.connection_id] = author;
-            return map;
-        }, {});
-        
-        const likedMap = userLikes.reduce((map, like) => {
-            map[like.config_id] = true;
-            return map;
-        }, {});
-        
-        const savedMap = userSaves.reduce((map, save) => {
-            map[save.config_id] = true;
-            return map;
-        }, {});
-        
-
-        const finalData = fullSorted.map(el => {
-            const configId = el._id;
-            const recipeData = recipeMap[el.creator];
-
-            if (!recipeData) return null;
-
-            const authorData = authorMap[recipeData.connection_id];
-            if (!authorData) return null;
-
-            return {
-                config_id: configId,
-                author_info: {
-                    id_author: authorData.connection_id,
-                    author_name: authorData.name,
-                    author_img: authorData.img,
-                },
-                id_recipe: recipeData.recipe_id,
-                description: recipeData.description,
-                recipe_name: recipeData.name,
-                recipe_media: _.cloneDeep(recipeData.media),
-                liked: !!likedMap[configId],
-                likes: el.likes,
-                views: el.views,
-                saves: el.saves,
-                saved: !!savedMap[configId],
-                comments: el.comments,
-            };
-        }).filter(Boolean);
+        const finalData = await buildPopularCompilation({ connection_id, fullSorted });
 
         return NextResponse.json(finalData);
 

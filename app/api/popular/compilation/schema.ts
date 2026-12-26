@@ -1,0 +1,17 @@
+import { z } from "zod";
+
+export const CompilationItemSchema = z.object({
+    _id: z.string().min(1),
+    creator: z.string().min(1),
+    likes: z.number(),
+    views: z.number(),
+    saves: z.number(),
+    comments: z.number(),
+}).strict();
+
+export const PostPopularCompilationSchema = z.object({
+    connection_id: z.string().min(1),
+    fullSorted: z.array(CompilationItemSchema),
+}).strict();
+
+export type PostPopularCompilationDTO = z.infer<typeof PostPopularCompilationSchema>;
