@@ -1,0 +1,15 @@
+.next
+node_modules
+public
+pnpm-lock.yaml
+package.json
+tsconfig.json
+next-env.d.ts
+AGENTS.md
+
+# Code written before the restructuring. Remove a folder from here when it is rewritten.
+/app
+/config
+/state
+/*.ts
+README.md

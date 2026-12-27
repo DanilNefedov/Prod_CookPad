@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "test": "vitest run",
+    "check": "tsc --noEmit && pnpm lint && pnpm format && pnpm test",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -49,5 +54,10 @@
     "prettier": "3.10.3",
     "typescript": "^6.0.3",
     "vitest": "5.1.2"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.24"
+    }
   }
 }
