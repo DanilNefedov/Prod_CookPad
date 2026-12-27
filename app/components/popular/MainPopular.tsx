@@ -330,7 +330,7 @@ export function MainPopular() {
                 <Typography gutterBottom variant="h5" component="h1" sx={mainNameRecipe}>
                     {popularStore[activeVideo]?.recipe_name}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={mainDescriptionRecipe}>
+                <Typography variant="body2" color="textSecondary" sx={mainDescriptionRecipe}>
                     {popularStore[activeVideo]?.description}
                 </Typography>
                 {openComment ?
