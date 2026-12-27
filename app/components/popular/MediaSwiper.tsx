@@ -8,8 +8,8 @@ import { memo,} from "react";
 import { boxImg, containerSlideMediaSwiper, mediaSwiperElement } from "@/app/(main)/popular/styles";
 import { useAppSelector } from "@/state/hook";
 import { shallowEqual } from "react-redux";
-import { CldImage, CldVideoPlayer } from "next-cloudinary";
-import { videoContainer } from "@/app/(main)/home/styles";
+import { CldImage } from "next-cloudinary";
+import { RecipeVideo } from "@/app/components/ui-helpers/RecipeVideo";
 import { RecipeMediaId } from "@/app/(main)/popular/types";
 import { videoBorder } from "@/app/styles";
 
@@ -74,21 +74,7 @@ export const MediaSwiper = memo(({ configId }: { configId: string }) => {
                             </Box>
                             
                         ) : (
-                            <Box 
-                                sx={[videoContainer, videoBorder]}
-                            > 
-                                <CldVideoPlayer
-                                    src={elem.media_url as string}
-                                    width={900}
-                                    height={1400}
-                                    autoPlay={true}
-                                    autoplay={true}
-                                    playsinline={true}
-                                    muted
-                                    loop
-                                    controls={false}
-                                />
-                            </Box>
+                            <RecipeVideo publicId={elem.media_url as string} sx={videoBorder} />
                         )}
                     </Box>
                 </SwiperSlide>
