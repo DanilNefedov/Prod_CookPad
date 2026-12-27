@@ -1,0 +1,22 @@
+#!/bin/sh
+# Checks the commit title: type(scope): short description
+title=$(head -n 1 "$1")
+
+case "$title" in
+    "Merge "* | "Revert "* | "fixup! "*) exit 0 ;;
+esac
+
+fail() {
+    echo "Commit title is not accepted: $1" >&2
+    echo "Example: fix(db): connect before starting a session" >&2
+    exit 1
+}
+
+echo "$title" | grep -qE '^(feat|fix|refactor|style|test|docs|chore)(\([a-z-]+\))?: ' ||
+    fail "start with a type, such as feat, fix, refactor, style, test, docs or chore"
+
+description=${title#*: }
+echo "$description" | grep -qE '^[a-z]' || fail "start the description with a small letter"
+echo "$description" | grep -qE '\.$' && fail "remove the full stop at the end"
+[ "$(echo "$description" | wc -w)" -le 15 ] || fail "keep the description to about 10 words"
+exit 0
