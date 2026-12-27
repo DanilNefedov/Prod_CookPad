@@ -1,3 +1,4 @@
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { Roboto } from 'next/font/google'
 import { ProviderAuth } from "@/config/auth/ProviderAuth";
 import { ProviderStore } from "@/config/state/ProviderStore";
@@ -45,15 +46,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body suppressHydrationWarning={true} className={IBM.className}>
-        <ThemeRegistry>
-          <ProviderStore>
-            <ProviderAuth>
-              <WrapperLayout>
-                {children}
-              </WrapperLayout>
-            </ProviderAuth>
-          </ProviderStore>
-        </ThemeRegistry>
+        <AppRouterCacheProvider>
+          <ThemeRegistry>
+            <ProviderStore>
+              <ProviderAuth>
+                <WrapperLayout>
+                  {children}
+                </WrapperLayout>
+              </ProviderAuth>
+            </ProviderStore>
+          </ThemeRegistry>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

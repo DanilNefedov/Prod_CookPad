@@ -1,10 +1,9 @@
-import connectDB from "@/app/lib/mongoose"
+import connectDB, { startDbSession } from "@/app/lib/mongoose"
 import Recipe from "@/app/models/recipe"
 import { NextResponse } from "next/server"
 import { deleteCloudinaryFolder, deleteCommentsPopular, deleteHistory, deleteLikesComments, 
   deleteLikesPopular, deleteLikesReply, deleteRecipeAndPopular, 
   deleteReplyComments, deleteSavePopular } from "./services";
-import mongoose from "mongoose";
 import { DeleteRecipeQuerySchema, GetRecipeQuerySchema } from "./schema";
 
 
@@ -55,10 +54,9 @@ export async function GET(request: Request) {
 
 
 export async function DELETE(request: Request) {
-  const session = await mongoose.startSession();
+  const session = await startDbSession();
 
   try {
-    await connectDB();
     session.startTransaction();
 
     const { searchParams } = new URL(request.url);
@@ -71,7 +69,7 @@ export async function DELETE(request: Request) {
     const parsed = DeleteRecipeQuerySchema.safeParse(rawQuery);
 
     if (!parsed.success) {
-      await session.abortTransaction();
+      if (session.inTransaction()) await session.abortTransaction();
       session.endSession();
 
       return NextResponse.json(
@@ -108,7 +106,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({connection_id, recipe_id, config_id: ''});
 
   } catch (error) {
-    await session.abortTransaction();
+    if (session.inTransaction()) await session.abortTransaction();
     session.endSession();
 
     console.error(error);

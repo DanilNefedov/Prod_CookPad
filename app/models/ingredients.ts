@@ -28,7 +28,6 @@ const IngredientsSchema = new Schema(
         deletedAt: {
             type: Date,
             default: null,
-            index: true,
         },
         cat_id: {
             type: Number,

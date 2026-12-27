@@ -1,8 +1,7 @@
-import connectDB from "@/app/lib/mongoose";
+import { startDbSession } from "@/app/lib/mongoose";
 import LikesPopular from "@/app/models/likes-popular";
 import RecipePopularConfig from "@/app/models/popular-config";
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { ErrorCode, ErrorResponse } from "@/app/types";
 
 
@@ -21,10 +20,9 @@ import { ErrorCode, ErrorResponse } from "@/app/types";
 
 
 export async function PUT(request: Request) {
-    const session = await mongoose.startSession();
+    const session = await startDbSession();
 
     try {
-        await connectDB();
         session.startTransaction();
 
         const { config_id, liked, user_id } = await request.json();
@@ -127,7 +125,7 @@ export async function PUT(request: Request) {
 
     } catch (error) {
         console.error(error);
-        await session.abortTransaction();
+        if (session.inTransaction()) await session.abortTransaction();
         const errorRes: ErrorResponse = {
             code: ErrorCode.SERVER_ERROR,
             message: 'Internal Server Error',

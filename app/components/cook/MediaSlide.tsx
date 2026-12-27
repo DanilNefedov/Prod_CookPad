@@ -1,11 +1,11 @@
 'use client'
 
 import { mediaContainer } from "@/app/(main)/cook/styles";
-import { videoContainer } from "@/app/(main)/home/styles";
+import { RecipeVideo } from "@/app/components/ui-helpers/RecipeVideo";
 import { RecipeMedia } from "@/app/(main)/types";
 import { centerFlexBlock } from "@/app/styles";
 import { Box } from "@mui/material";
-import { CldImage, CldVideoPlayer } from "next-cloudinary";
+import { CldImage } from "next-cloudinary";
 
 
 
@@ -37,21 +37,7 @@ export function MediaSlide({ el, recipeName, priority }: Props) {
                     fill
                 />
             ) : (
-                <Box 
-                    sx={videoContainer}
-                > 
-                    <CldVideoPlayer
-                        src={el.media_url as string}
-                        width={900}
-                        height={1100}
-                        autoPlay={true}
-                        autoplay={true}
-                        playsinline={true}
-                        muted
-                        loop
-                        controls={false}
-                    />
-                </Box>
+                <RecipeVideo publicId={el.media_url as string} />
             )}
         </Box>
     );

@@ -5,6 +5,6 @@ export async function addUnitToIngredient({ ingredient_id, new_unit }: PatchNewU
     return ListIngredients.findOneAndUpdate(
         { _id: ingredient_id },
         { $push: { units: new_unit } },
-        { new: true }
+        { returnDocument: "after" }
     );
 }

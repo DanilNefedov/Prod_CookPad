@@ -218,8 +218,8 @@ const CalcUnit = memo(() => {
                 // open
                 open={Boolean(open)}
                 onClose={handleClose}
-                MenuListProps={{
-                    'aria-labelledby': 'demo-positioned-button',
+                slotProps={{
+                    list: { 'aria-labelledby': 'demo-positioned-button' },
                 }}
                 sx={menuCalc}
             >

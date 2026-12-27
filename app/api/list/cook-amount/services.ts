@@ -13,6 +13,6 @@ export async function updateCookAmount({ name, connection_id, _id, amount }: Pat
                 "units.$.amount": amount,
             },
         },
-        { new: true }
+        { returnDocument: "after" }
     );
 }

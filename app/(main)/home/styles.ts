@@ -552,14 +552,8 @@ export const videoContainer = {
     height:'100%',
     display:'flex',
     maxWidth:'100%',
-    '& .cld-video-player.cld-fluid': {
-        maxWidth: '100%',
-        width: '100%',
-        height:'100%',
-        overflow: 'hidden',
-        position: 'relative',
-    
-    },
+    position:'relative',
+    overflow:'hidden',
     '& video':{
         maxWidth:'100%',
         left: 0,
@@ -572,10 +566,6 @@ export const videoContainer = {
         objectFit:'cover',
 
     },
-
-    '& .vjs-poster, & .vjs-control-bar, & .vjs-loading-spinner, & .vjs-error-display, & .vjs-big-play-button':{
-        display:'none'
-    }
 }
 
 

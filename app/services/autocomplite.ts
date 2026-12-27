@@ -1,12 +1,14 @@
-export async function fetchLocationSuggestions (input:string) {
-    try{
-        
-        const response = await fetch(`api/ingredients?input=${input}`);
-        if (!response.ok) return console.error('Server Error!');
-        const data = await response.json()
+export async function fetchLocationSuggestions(input: string) {
+    try {
+        const response = await fetch(`/api/ingredients?input=${encodeURIComponent(input)}`);
+        if (!response.ok) {
+            console.error('Server Error!');
+            return [];
+        }
 
-        return data
-    }catch(error){
-        console.error(error)
+        return await response.json();
+    } catch (error) {
+        console.error(error);
+        return [];
     }
 }

@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import mongoose from 'mongoose';
-import connectDB from '@/app/lib/mongoose';
+import { startDbSession } from '@/app/lib/mongoose';
 import ReplyComment from '@/app/models/reply-comments';
 import RecipePopularConfig from '@/app/models/popular-config';
 import CommentPopular from '@/app/models/comments-popular';
@@ -14,9 +13,8 @@ import { ErrorCode, ErrorResponse } from '@/app/types';
 
 
 export async function POST(request: Request) {
-    const session = await mongoose.startSession(); 
+    const session = await startDbSession(); 
     try {
-        await connectDB();
         session.startTransaction();
 
         const dataReq = await request.json();
@@ -64,7 +62,7 @@ export async function POST(request: Request) {
         const updatedParentComm = await CommentPopular.findOneAndUpdate(
             { id_comment: data.id_branch },
             { $inc: { reply_count: 1 } },
-            { new: true, session } 
+            { returnDocument: "after", session } 
         );
 
 
@@ -108,7 +106,7 @@ export async function POST(request: Request) {
         return NextResponse.json({data:responseData, config_id});
     } catch (error) {
         console.log(error)
-        await session.abortTransaction(); 
+        if (session.inTransaction()) await session.abortTransaction(); 
         const errorRes: ErrorResponse = {
             code: ErrorCode.SERVER_ERROR,
             message: 'Internal Server Error'

@@ -55,7 +55,7 @@ export const Autocomplite = memo(({ controller, showWarning, page, recipeId}: Pr
                     <Box 
                         sx={autocompliteImg} 
                         component="img"
-                        src={ingredient.media !== '' ? ingredient.media : 'images/load-ingr.svg'} 
+                        src={ingredient.media !== '' ? ingredient.media : '/images/load-ingr.svg'} 
                         alt={ingredient.name}
                         loading="lazy">
                     </Box>
@@ -117,8 +117,9 @@ export const Autocomplite = memo(({ controller, showWarning, page, recipeId}: Pr
                             placeholder="Units"
                             variant="outlined"
                             slotProps={{
+                                ...params.slotProps,
                                 htmlInput: {
-                                    ...params.inputProps,
+                                    ...params.slotProps.htmlInput,
                                     maxLength:15
                                 },
                                 

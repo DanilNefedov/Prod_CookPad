@@ -62,8 +62,9 @@ export const MainInput = memo(({ controller, showWarning }: Props) => {
                     // sx={mainInputAutocomplite}
                     error={showWarning}
                     slotProps={{
+                        ...params.slotProps,
                         htmlInput: {
-                            ...params.inputProps,
+                            ...params.slotProps.htmlInput,
                             maxLength: 50
                         },
                     }}

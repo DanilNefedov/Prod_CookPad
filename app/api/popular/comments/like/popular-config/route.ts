@@ -1,77 +1,76 @@
-import connectDB from "@/app/lib/mongoose";
-import RecipePopularConfig from "@/app/models/popular-config";
-import User from "@/app/models/user";
+import { startDbSession } from "@/app/lib/mongoose";
 import { NextResponse } from "next/server";
-import { categoryUser } from "../../../functions";
-import mongoose from "mongoose";
+import { PatchPopularLikeConfigSchema } from "./schema";
+import { updatePopularConfigFromLike } from "./services";
 
 
 
+const errorMap: Record<string, { message: string; status: number }> = {
+    POPULAR_NOT_FOUND: {
+        message: "Popular content not found",
+        status: 404,
+    },
+    USER_NOT_FOUND: {
+        message: "User not found",
+        status: 404,
+    },
+    UPDATE_FAILED: {
+        message: "Failed to update user configuration",
+        status: 500,
+    },
+};
 
-
-
-
-export async function PATCH(request: Request) {
-    const session = await mongoose.startSession();
+export async function PATCH(req: Request) {
+    const session = await startDbSession();
+    session.startTransaction();
 
     try {
-        await connectDB();
-        session.startTransaction();
+        const body = await req.json();
 
-        const { id_author, config_id, liked } = await request.json();
-
-        if (!id_author || !config_id) {
+        const parsed = PatchPopularLikeConfigSchema.safeParse(body);
+        if (!parsed.success) {
             await session.abortTransaction();
+
             return NextResponse.json(
-                { message: 'Invalid request data' },
+                { message: "Invalid request data" },
                 { status: 400 }
             );
         }
 
-        const popularData = await RecipePopularConfig.findById(config_id).session(session);
-        if (!popularData) {
+        const result = await updatePopularConfigFromLike({
+            ...parsed.data,
+            session,
+        });
+
+        if ("error" in result) {
             await session.abortTransaction();
+
+            const err = errorMap[result.error] ?? {
+                message: "Unexpected error",
+                status: 500,
+            };
+
             return NextResponse.json(
-                { message: 'Popular content not found' },
-                { status: 404 }
+                { message: err.message },
+                { status: err.status }
             );
         }
 
-        const user = await User.findOne({ connection_id: id_author }).session(session);
-        if (!user) {
-            await session.abortTransaction();
-            return NextResponse.json(
-                { message: 'User information not found' },
-                { status: 404 }
-            );
-        }
-
-
-        const updatedConfig = categoryUser(user.popular_config, liked, 1.1, popularData.categories);
-
-        if (updatedConfig.length > 0) {
-            const updated = await User.updateOne(
-                { connection_id: id_author },
-                { $set: { popular_config: updatedConfig } },
-                { session }
-            );
-
-            if (updated.modifiedCount === 0) {
-                await session.abortTransaction();
-                return NextResponse.json(
-                    { message: 'Failed to update user config' },
-                    { status: 500 }
-                );
-            }
-        }
         await session.commitTransaction();
-        return NextResponse.json({ success: true });
-    } catch (err) {
-        console.error(err);
-        await session.abortTransaction();
-        return NextResponse.json({ success: false }, { status: 500 });
-    }
-    finally {
+
+        return NextResponse.json(
+            { message: "User preferences updated successfully" },
+            { status: 200 }
+        );
+    } catch (error) {
+        console.error(error);
+        if (session.inTransaction()) await session.abortTransaction();
+
+        return NextResponse.json(
+            { message: "Internal server error" },
+            { status: 500 }
+        );
+    } finally {
         session.endSession();
     }
 }

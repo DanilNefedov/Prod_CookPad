@@ -1,37 +1,33 @@
-"use server"
+import mongoose from "mongoose";
 
-import mongoose from "mongoose"
+const uri = process.env.MONGO_DB_URI;
 
-
-
-if (!process.env.MONGO_DB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable');
+if (!uri) {
+  throw new Error("Please define the MONGO_DB_URI environment variable");
 }
 
-let cached = (global as any).mongoose;
+type MongooseCache = { promise: Promise<typeof mongoose> | null };
 
-if (!cached) {
-  cached = (global as any).mongoose = {
-    conn: null,
-    promise: null,
-  };
-}
+// The cache lives on globalThis so hot reload does not open new connections
+const globalCache = globalThis as typeof globalThis & { mongooseCache?: MongooseCache };
+const cache = (globalCache.mongooseCache ??= { promise: null });
 
 async function connectDB() {
-  if (cached.conn) {
-    // console.log('✅ Using existing MongoDB connection');
-    return cached.conn;
-  }
-
-  if (!cached.promise) {
-    // console.log('🟡 Creating NEW MongoDB connection');
-    cached.promise = mongoose.connect(process.env.MONGO_DB_URI as string, {
-      bufferCommands: false,
+  cache.promise ??= mongoose
+    .connect(uri as string, { bufferCommands: false, serverSelectionTimeoutMS: 10_000 })
+    .catch((error) => {
+      // Forget the failed attempt, otherwise every later request fails until a restart
+      cache.promise = null;
+      throw error;
     });
-  }
 
-  cached.conn = await cached.promise;
-  return cached.conn;
+  return cache.promise;
 }
 
-export default connectDB
+// A session can only be started on an open connection
+export async function startDbSession() {
+  await connectDB();
+  return mongoose.startSession();
+}
+
+export default connectDB;

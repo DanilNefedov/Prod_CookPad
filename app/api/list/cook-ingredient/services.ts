@@ -9,7 +9,7 @@ export async function appendUnitToCookIngredient({ connection_id, name, units }:
     return ListIngredients.findOneAndUpdate(
         { connection_id, name: name.trim() },
         { $push: { units } },
-        { new: true }
+        { returnDocument: "after" }
     );
 }
 

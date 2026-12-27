@@ -16,6 +16,6 @@ export async function appendRecipeIngredientUnit({
         {
             $push: { "recipe.ingredients_list.$.units": updated_unit },
         },
-        { new: true }
+        { returnDocument: "after" }
     );
 }

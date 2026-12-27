@@ -8,7 +8,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import ClearIcon from '@mui/icons-material/Clear';
 import { evaluate } from "mathjs";
 import { addNewUnit } from "@/state/slices/list-slice";
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import { handleAmountChange } from "../../helpers/input-unit";
 import { newUnitListRecipe } from "@/state/slices/list-recipe-slice";
 import { autoCompliteItems, autocompliteMenuItem, paperMenu } from "@/app/(main)/new-recipe/style";
@@ -137,11 +137,14 @@ const AddNewUnit = memo(({ingredient_id, recipe_id}:Props) => {
                             }}
                             renderInput={(params) => (
                                 <TextField
+                                    {...params}
                                     label="Units"
                                     variant="outlined"
                                     autoComplete="off"
                                     slotProps={{
+                                        ...params.slotProps,
                                         inputLabel: {
+                                            ...params.slotProps.inputLabel,
                                             sx: {
                                                 top:'1px',
                                                 fontSize: '16px',
@@ -149,7 +152,6 @@ const AddNewUnit = memo(({ingredient_id, recipe_id}:Props) => {
                                             },
                                         },
                                     }}
-                                    {...params}
                                 />
                             )}
                             onInputChange={(event, newValue) => {

@@ -20,7 +20,7 @@ export async function updateRecipeUnitAmount({
                 { "ing._id": ingredient_id },
                 { "unit._id": unit_id },
             ],
-            new: true,
+            returnDocument: "after",
             projection: { "recipe.ingredients_list": 1 },
         }
     );

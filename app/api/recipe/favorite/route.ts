@@ -30,7 +30,7 @@ export async function PATCH(request: Request) {
         const updatedRecipe = await Recipe.findOneAndUpdate(
             { recipe_id },
             updateData,
-            { new: true, select: '-_id recipe_id favorite' } 
+            { returnDocument: "after", select: '-_id recipe_id favorite' } 
         );
 
         if (!updatedRecipe) {
