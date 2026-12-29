@@ -34,15 +34,3 @@ export type InputErrorState = {
     name: boolean;
     image: boolean;
 };
-
-
-
-
-
-
-export type State = {
-    error: boolean;
-    email: string;
-    success?: boolean;
-};
-
