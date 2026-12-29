@@ -8,6 +8,7 @@ import { GuideSection, Row } from "./GuideSection";
 
 const LOOKS: { text: string; look: ButtonProps }[] = [
     { text: "Add a recipe", look: { variant: "contained" } },
+    { text: "Sign in", look: { variant: "contained", size: "large" } },
     { text: "Save to list", look: { variant: "contained", color: "secondary" } },
     { text: "One more", look: { variant: "outlined" } },
     { text: "Cook", look: { variant: "text" } },

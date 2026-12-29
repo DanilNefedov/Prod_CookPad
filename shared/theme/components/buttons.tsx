@@ -61,6 +61,7 @@ export const buttons: Components<Theme> = {
                     border: 0,
                     borderRadius: RADIUS.full,
                     whiteSpace: "nowrap",
+                    ...(ownerState.size === "large" && { minHeight: 52, fontSize: 18 }),
                     ...base,
                     "&:hover": hover,
                     "&.Mui-disabled": ownerState.loading

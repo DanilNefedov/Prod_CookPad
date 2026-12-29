@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import { alerts } from "./components/alerts";
 import { buttons } from "./components/buttons";
 import { inputs } from "./components/inputs";
 import { surfaces } from "./components/surfaces";
@@ -11,5 +12,5 @@ export const theme = createTheme({
     colorSchemes: { light: { palette: lightPalette }, dark: { palette: darkPalette } },
     shape: { borderRadius: parseInt(RADIUS.field) },
     typography,
-    components: { ...surfaces, ...buttons, ...inputs },
+    components: { ...surfaces, ...buttons, ...inputs, ...alerts },
 });

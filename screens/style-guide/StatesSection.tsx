@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { Alert, AlertTitle, Button, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { Message } from "@/shared/ui/Message";
 import { ScreenState } from "@/shared/ui/ScreenState";
 import { GuideSection } from "./GuideSection";
@@ -20,6 +20,12 @@ export function StatesSection() {
                 <Message status="pending" text="Adding to the list" />
                 <Message status="success" text="Added to the list" />
                 <Message status="error" text="Not added. No connection" onClose={doNothing} />
+            </GuideSection>
+            <GuideSection title="Error in a form">
+                <Alert>
+                    <AlertTitle>Wrong email or password</AlertTitle>
+                    Check both and try again.
+                </Alert>
             </GuideSection>
             <GuideSection title="Loading, empty, error">
                 <Stack spacing={1.5}>
