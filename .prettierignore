@@ -8,7 +8,19 @@ next-env.d.ts
 AGENTS.md
 
 # Code written before the restructuring. Remove a folder from here when it is rewritten.
-/app
+/app/*.ts
+/app/(authorization)
+/app/(main)
+/app/api
+/app/components
+/app/helpers
+/app/hooks
+/app/lib
+/app/models
+/app/services
+/app/utils
+/app/global.css
+/app/page.module.css
 /config
 /state
 /*.ts

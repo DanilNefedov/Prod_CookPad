@@ -41,7 +41,8 @@ export const metadata = {
 
 
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode; }>) {
+// Root of the screens written before the restructuring. New screens live in app/(site)
+export default async function OldRootLayout({ children }: Readonly<{ children: React.ReactNode; }>) {
 
   return (
     <html lang="en">

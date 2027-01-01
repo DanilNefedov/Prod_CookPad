@@ -5,6 +5,9 @@ import { styledPaperHome } from "./home/styles";
 import { NavigationSite } from "../components/navigation-site/NavigationSite";
 import DynamicContainer from "@/config/wrapper/DynamicContainer";
 import React from "react";
+import OldRootLayout, { metadata } from "@/app/components/OldRootLayout";
+
+export { metadata };
 
 
 
@@ -13,6 +16,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // const connection_id = session?.user?.connection_id ?? null;
   // console.log(connection_id)
   return (
+    <OldRootLayout>
     <GlobalErrorProvider>
       <NavigationSite></NavigationSite>
       <Paper sx={styledPaperHome}>
@@ -26,5 +30,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* </Container> */}
       </Paper>
     </GlobalErrorProvider>
+    </OldRootLayout>
   )
 }

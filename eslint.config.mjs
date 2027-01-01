@@ -1,7 +1,13 @@
 import next from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-const NEW_CODE = ["features/**/*.{ts,tsx}", "screens/**/*.{ts,tsx}", "shared/**/*.{ts,tsx}"];
+const NEW_CODE = [
+    "app/(site)/**/*.{ts,tsx}",
+    "app/_providers/**/*.{ts,tsx}",
+    "features/**/*.{ts,tsx}",
+    "screens/**/*.{ts,tsx}",
+    "shared/**/*.{ts,tsx}",
+];
 
 // Code written before the restructuring. Remove a folder from here when it is rewritten.
 const OLD_CODE = [
@@ -105,6 +111,11 @@ const config = [
         },
     },
     { files: ["shared/theme/**"], rules: { "no-restricted-syntax": "off" } },
+    // Module augmentation works only with interfaces
+    {
+        files: ["**/*.d.ts"],
+        rules: { "@typescript-eslint/consistent-type-definitions": "off" },
+    },
     { files: ["shared/server/errors.ts"], rules: { "no-console": "off" } },
     { files: ["features/*/api.ts"], rules: { "max-lines-per-function": "off" } },
     {
