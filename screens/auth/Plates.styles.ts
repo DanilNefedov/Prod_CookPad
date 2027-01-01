@@ -6,6 +6,8 @@ const DARK = "[data-dark] &";
 
 export const styles = {
     table: {
+        // On a phone the form must be seen without scrolling
+        display: { xs: "none", md: "block" },
         position: "relative",
         flex: "1.35 1 min(100%, 480px)",
         minWidth: 0,
