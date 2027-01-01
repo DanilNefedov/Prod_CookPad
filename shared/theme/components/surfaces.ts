@@ -13,6 +13,10 @@ export const surfaces: Components<Theme> = {
             },
         }),
     },
+    MuiLink: {
+        defaultProps: { color: "textPrimary", underline: "always" },
+        styleOverrides: { root: { textDecorationColor: "currentColor" } },
+    },
     // Cards and panels
     MuiPaper: {
         defaultProps: { elevation: 0 },

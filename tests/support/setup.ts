@@ -8,8 +8,12 @@ uri.pathname = `/test-${randomUUID()}`;
 process.env.MONGO_DB_URI = uri.toString();
 process.env.APP_MAIN_URL = "http://localhost";
 
-vi.mock("@/app/lib/cloudinary", () => ({
+vi.mock("@/shared/server/cloudinary", () => ({
     getCloudinary: () => ({
+        uploader: {
+            upload: async () => ({ secure_url: "https://cloudinary.test/avatar.webp" }),
+            destroy: async () => ({}),
+        },
         api: {
             resources: async () => ({ resources: [] }),
             delete_resources: async () => ({}),

@@ -12,6 +12,8 @@ export default defineConfig({
     test: {
         globalSetup: "tests/support/database.ts",
         setupFiles: "tests/support/setup.ts",
+        // next-auth imports "next/server" without the extension, only Vite can resolve it
+        server: { deps: { inline: ["next-auth"] } },
         exclude: ["node_modules/**", ".next/**"],
         testTimeout: 20_000,
         // The first run downloads MongoDB

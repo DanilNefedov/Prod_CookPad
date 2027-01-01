@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { registerUser } from "@/features/auth/service";
 import * as history from "@/app/api/cook/history/route";
 import * as credentials from "@/app/api/user/credentials/route";
 import * as users from "@/app/api/user/route";
@@ -18,9 +19,8 @@ vi.mock("next-auth", () => ({
         return { handlers: {}, auth: vi.fn(), signIn: vi.fn(), signOut: vi.fn() };
     },
 }));
-vi.mock("@/firebase", () => ({ storage: {} }));
 
-const { handleRegister } = await import("@/app/(authorization)/register/function");
+await import("@/config/auth/auth");
 const config = auth.config as AuthConfig;
 
 const routes: Record<
@@ -32,13 +32,7 @@ const routes: Record<
     "/api/cook/history": history,
 };
 
-const form = {
-    email: "cook@test.dev",
-    password: "Secret123",
-    name: "Cook",
-    connection_id: "cook-id",
-    image: "",
-} as Parameters<typeof handleRegister>[0];
+const form = { email: "cook@test.dev", password: "Secret12", name: "Cook" };
 
 function logIn(email: string, password: string) {
     const provider = config.providers.find(({ id }) => id === "credentials");
@@ -55,39 +49,58 @@ beforeEach(() => {
 
 describe("email login", () => {
     it("registers a user and lets them in", async () => {
-        expect(await handleRegister(form)).toEqual({ error: null });
+        await registerUser(form);
 
+        const user = await User.findOne({ email: form.email });
         expect(await logIn(form.email, form.password)).toMatchObject({
-            id: "cook-id",
+            id: user.connection_id,
             name: "Cook",
             email: form.email,
         });
-        expect(await CookHistory.countDocuments({ connection_id: "cook-id" })).toBe(1);
+        expect(await CookHistory.countDocuments({ connection_id: user.connection_id })).toBe(1);
     });
 
     it("does not store the password as plain text", async () => {
-        await handleRegister(form);
+        await registerUser(form);
 
         const user = await User.findOne({ email: form.email });
         expect(user.password).not.toContain(form.password);
     });
 
     it("refuses an email that is already taken", async () => {
-        await handleRegister(form);
+        await registerUser(form);
 
-        const second = await handleRegister({ ...form, connection_id: "second-id" });
-        expect(second).toEqual({ error: { email: true } });
+        await expect(registerUser(form)).rejects.toMatchObject({ code: "CONFLICT" });
         expect(await User.countDocuments()).toBe(1);
     });
 
     it("refuses a wrong password and an unknown email", async () => {
-        await handleRegister(form);
+        await registerUser(form);
 
         expect(await logIn(form.email, "wrong")).toBeNull();
         expect(await logIn("nobody@test.dev", form.password)).toBeNull();
     });
 
-    it.todo("lets in an email with a plus sign");
+    it("lets in an email with a plus sign", async () => {
+        await registerUser({ ...form, email: "cook+1@test.dev" });
+
+        expect(await logIn("cook+1@test.dev", form.password)).toMatchObject({ name: "Cook" });
+    });
+
+    it("saves the address of the avatar", async () => {
+        await registerUser({ ...form, avatar: new File(["x"], "me.png", { type: "image/png" }) });
+
+        const user = await User.findOne({ email: form.email });
+        expect(user.img).toBe("https://cloudinary.test/avatar.webp");
+    });
+
+    it("creates nothing when one of the records fails", async () => {
+        vi.spyOn(CookHistory, "create").mockRejectedValueOnce(new Error("Database is down"));
+
+        await expect(registerUser(form)).rejects.toThrow("Database is down");
+        expect(await User.countDocuments()).toBe(0);
+    });
+
     it.todo("never returns the password hash from the API");
 });
 
