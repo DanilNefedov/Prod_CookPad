@@ -13,6 +13,7 @@ export const styles = {
     register: {
         display: "grid",
         placeItems: "center",
+        alignSelf: "center",
         minHeight: 44,
         fontWeight: "fontWeightMedium",
         textUnderlineOffset: "4px",
