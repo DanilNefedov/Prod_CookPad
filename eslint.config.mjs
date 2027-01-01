@@ -11,7 +11,6 @@ const NEW_CODE = [
 
 // Code written before the restructuring. Remove a folder from here when it is rewritten.
 const OLD_CODE = [
-    "app/(authorization)/**",
     "app/(main)/**",
     "app/api/**",
     "app/components/**",

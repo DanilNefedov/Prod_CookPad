@@ -9,7 +9,6 @@ AGENTS.md
 
 # Code written before the restructuring. Remove a folder from here when it is rewritten.
 /app/*.ts
-/app/(authorization)
 /app/(main)
 /app/api
 /app/components

@@ -10,7 +10,7 @@ export const styles = {
         p: "clamp(24px, 4vw, 64px)",
     },
     header: { justifyContent: "space-between", alignItems: "center" },
-    register: {
+    link: {
         display: "grid",
         placeItems: "center",
         alignSelf: "center",
