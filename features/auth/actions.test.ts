@@ -78,7 +78,7 @@ describe("registerWithEmail", () => {
 
     it("names every wrong field and creates nothing", async () => {
         const avatar = new File([new Uint8Array(1024 * 1024 + 1)], "a.gif", { type: "image/gif" });
-        const wrong = { name: "Повар", email: "cook", password: "short", avatar };
+        const wrong = { name: "José", email: "cook", password: "short", avatar };
 
         expect(Object.keys(await registerWithEmail(wrong)).sort()).toEqual([
             "avatar",
